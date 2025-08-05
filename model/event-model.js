@@ -1,0 +1,34 @@
+const { Schema, model } = require("mongoose");
+
+const schema = new Schema({
+  name: {
+    type: String,
+    required: true,
+  },
+  details: {
+    type: String,
+    required: true,
+  },
+  location: {
+    type: String,
+    required: true,
+  },
+  imageUrl: {
+    type: String,
+    required: true,
+  },
+  interested_ids: {
+    type: Array,
+    required: false,
+  },
+  going_ids: {
+    type: Array,
+    required: false,
+  },
+  swgs: {
+    type: Array,
+    required: false,
+  },
+});
+
+export const eventModel = model.events ?? model("events", schema);

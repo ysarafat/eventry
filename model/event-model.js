@@ -1,4 +1,4 @@
-const { Schema, model } = require("mongoose");
+import mongoose, { Schema } from "mongoose";
 
 const schema = new Schema({
   name: {
@@ -31,4 +31,5 @@ const schema = new Schema({
   },
 });
 
-export const eventModel = model.events ?? model("events", schema);
+export const eventModel =
+  mongoose.models.events ?? mongoose.model("events", schema);

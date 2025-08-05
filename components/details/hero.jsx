@@ -25,7 +25,11 @@ export default function Hero({ event }) {
           </div>
         </div>
 
-        <ActionButton from={true} />
+        <ActionButton
+          from={true}
+          eventId={event?.id}
+          interestedUserIds={event?.interested_ids}
+        />
       </div>
     </section>
   );

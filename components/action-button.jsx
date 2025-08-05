@@ -5,11 +5,18 @@ import { useAuth } from "@/app/hooks/useAuth";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 
-export default function ActionButton({ from, eventId, interestedUserIds }) {
+export default function ActionButton({
+  from,
+  eventId,
+  interestedUserIds,
+  goingUserIds,
+}) {
   const { auth } = useAuth();
   const router = useRouter();
   const isInterested = interestedUserIds?.find((id) => id === auth?.id);
+  const isGoing = goingUserIds?.find((id) => id === auth?.id);
   const [interested, setInterested] = useState(isInterested);
+  const [going, setGoing] = useState(isGoing);
   const [isPending, startTransition] = useTransition();
 
   async function toggleInterest() {
@@ -23,7 +30,7 @@ export default function ActionButton({ from, eventId, interestedUserIds }) {
 
   function markGoing() {
     if (auth) {
-      router.push("/payment");
+      router.push(`/payment/${eventId}`);
     } else {
       router.push("/login");
     }
@@ -46,7 +53,12 @@ export default function ActionButton({ from, eventId, interestedUserIds }) {
 
       <button
         onClick={markGoing}
-        className="text-center w-full bg-[#464849] py-2 rounded-md border-[#5F5F5F]/50 shadow-sm cursor-pointer hover:bg-[#3C3D3D] transition-colors active:translate-y-1"
+        disabled={auth && going}
+        className={`${
+          auth && going
+            ? "text-center w-full bg-green-600 py-2 rounded-md border-bg-green-600/50 shadow-sm cursor-not-allowed hover:bg-green-500 transition-colors active:translate-y-1"
+            : "text-center w-full bg-[#464849] py-2 rounded-md border-[#5F5F5F]/50 shadow-sm cursor-pointer hover:bg-[#3C3D3D] transition-colors active:translate-y-1"
+        } `}
       >
         Going
       </button>

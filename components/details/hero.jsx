@@ -29,6 +29,7 @@ export default function Hero({ event }) {
           from={true}
           eventId={event?.id}
           interestedUserIds={event?.interested_ids}
+          goingUserIds={event?.going_ids}
         />
       </div>
     </section>

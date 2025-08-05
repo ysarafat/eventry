@@ -49,3 +49,9 @@ export async function updateInterest(eventId, authId) {
     event.save();
   }
 }
+
+export async function updateGoing(eventId, authId) {
+  const event = await eventModel.findById(eventId);
+  event.going_ids.push(new mongoose.Types.ObjectId(authId));
+  await event.save();
+}

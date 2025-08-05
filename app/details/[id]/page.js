@@ -1,15 +1,18 @@
 import EventDetails from "@/components/details/event-details";
 import EventVenue from "@/components/details/event-venue";
 import Hero from "@/components/details/hero";
+import { getEventById } from "@/db/queries";
 
-export default function DetailsPage() {
+export default async function DetailsPage({ params: { id } }) {
+  const event = await getEventById(id);
+  console.log(event);
   return (
     <div>
-      <Hero />
+      <Hero event={event} />
       <section className="container">
         <div className="grid grid-cols-5 gap-12 my-12">
-          <EventDetails />
-          <EventVenue />
+          <EventDetails details={event?.details} swags={event?.swags} />
+          <EventVenue location={event?.location} />
         </div>
       </section>
     </div>

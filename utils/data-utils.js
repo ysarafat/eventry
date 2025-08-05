@@ -10,3 +10,11 @@ export const replaceMongoIdInArray = (array) => {
 
   return mappedArray;
 };
+
+export const replaceMongoIdInObject = (object) => {
+  const mappedObject = {
+    id: object._id.toString(),
+    ...object,
+  };
+  return mappedObject;
+};

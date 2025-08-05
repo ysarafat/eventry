@@ -5,13 +5,14 @@ import ActionButton from "../action-button";
 export default function EventCard({ event }) {
   return (
     <div className="overflow-hidden rounded-md bg-[#242526]">
-      <Image
-        src={event?.imageUrl}
-        alt="Event 1"
-        className="w-full"
-        width={500}
-        height={500}
-      />
+      <div className="relative w-full h-[300px]">
+        <Image
+          src={event?.imageUrl}
+          alt="Event 1"
+          className=" aspect-square object-cover"
+          fill
+        />
+      </div>
 
       <div className="p-3">
         <Link href={`/details/${event?.id}`} className="font-bold text-lg">

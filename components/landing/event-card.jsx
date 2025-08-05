@@ -1,10 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import ActionButton from "../action-button";
+import EventSchemaScript from "../meta/event-schema-script";
 
 export default function EventCard({ event }) {
   return (
     <div className="overflow-hidden rounded-md bg-[#242526]">
+      <EventSchemaScript event={event} />
       <div className="relative w-full h-[300px]">
         <Image
           src={event?.imageUrl}

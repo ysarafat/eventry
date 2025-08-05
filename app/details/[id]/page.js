@@ -3,6 +3,17 @@ import EventVenue from "@/components/details/event-venue";
 import Hero from "@/components/details/hero";
 import { getEventById } from "@/db/queries";
 
+export async function generateMetadata({ params: { id } }) {
+  const event = await getEventById(id);
+  return {
+    title: `Eventy - ${event.name}`,
+    description: event.details,
+    openGraph: {
+      images: [event.imageUrl],
+    },
+  };
+}
+
 export default async function DetailsPage({ params: { id } }) {
   const event = await getEventById(id);
 

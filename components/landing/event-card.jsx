@@ -1,9 +1,11 @@
+import { getBlurData } from "@/utils/blur-generator";
 import Image from "next/image";
 import Link from "next/link";
 import ActionButton from "../action-button";
 import EventSchemaScript from "../meta/event-schema-script";
 
-export default function EventCard({ event }) {
+export default async function EventCard({ event }) {
+  const { base64 } = await getBlurData(event?.imageUrl);
   return (
     <div className="overflow-hidden rounded-md bg-[#242526]">
       <EventSchemaScript event={event} />
@@ -13,6 +15,8 @@ export default function EventCard({ event }) {
           alt="Event 1"
           className=" aspect-square object-cover"
           fill
+          placeholder="blur"
+          blurDataURL={base64}
         />
       </div>
 

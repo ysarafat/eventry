@@ -1,11 +1,11 @@
 import EventList from "@/components/landing/event-list";
 import Header from "@/components/landing/header";
 
-export default function Home() {
+export default function Home({ searchParams: { query } }) {
   return (
     <section className="container">
       <Header />
-      <EventList />
+      <EventList query={query} />
     </section>
   );
 }

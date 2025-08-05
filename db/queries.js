@@ -7,8 +7,22 @@ import mongoose from "mongoose";
 
 const { eventModel } = require("@/model/event-model");
 
-export async function getAllEvents() {
-  const allEvents = await eventModel.find().lean();
+export async function getAllEvents(query) {
+  let allEvents = [];
+  if (query) {
+    const regex = new RegExp(query, "i");
+    allEvents = await eventModel
+      .find({
+        $or: [
+          { name: { $regex: regex } },
+          { description: { $regex: regex } },
+          { location: { $regex: regex } },
+        ],
+      })
+      .lean();
+  } else {
+    allEvents = await eventModel.find().lean();
+  }
 
   return replaceMongoIdInArray(allEvents);
 }

@@ -5,7 +5,7 @@ import { getEventById } from "@/db/queries";
 
 export default async function DetailsPage({ params: { id } }) {
   const event = await getEventById(id);
-  console.log(event);
+
   return (
     <div>
       <Hero event={event} />

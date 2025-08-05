@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import SignOut from "./auth/sign-out";
 
 export default function Navbar() {
   return (
@@ -22,6 +23,9 @@ export default function Navbar() {
         <ul className="flex gap-4 text-[#9C9C9C]">
           <li>About</li>
           <li>Contact Us</li>
+          <li>
+            <SignOut />
+          </li>
         </ul>
       </div>
     </nav>
